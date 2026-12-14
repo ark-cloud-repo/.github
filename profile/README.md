@@ -2,14 +2,14 @@
 
 Next-generation multi-tenant private cloud OS combining OpenStack-grade enterprise networking (Kube-OVN VPC/Subnet/Floating IP) with Proxmox simplicity — running on **Talos Linux**, **Zero-DB Invisible Bare GitOps (`state.git`)**, **KubeVirt**, **Go Control Plane**, and **Rust Warm Migrator**.
 
-## Releases & Live Installer ISO (`v0.2.0`)
+## Releases & Live Installer ISO (`v0.2.1`)
 
-- **Proxmox-Style Live TUI Installer ISO:** [ark-os-image Releases (`v0.2.0`)](https://github.com/ark-cloud-repo/ark-os-image/releases/tag/v0.2.0) (`ark-v0.2.0-installer-amd64.iso`, ~182 MiB)
+- **Proxmox-Style Live TUI Installer ISO:** [ark-os-image Releases (`v0.2.1`)](https://github.com/ark-cloud-repo/ark-os-image/releases/tag/v0.2.1) (`ark-v0.2.1-installer-amd64.iso`, ~182 MiB)
 - **Public Container & Helm Registry (GHCR):** `ghcr.io/ark-cloud-repo/*`
 
 ## Zero-`talosctl` Quickstart (Production TLS + Blank Cluster)
 
-1. **Boot `ark-v0.2.0-installer-amd64.iso`** on bare-metal or KVM/Proxmox VMs.
+1. **Boot `ark-v0.2.1-installer-amd64.iso`** on bare-metal or KVM/Proxmox VMs.
 2. **Complete the Live TUI Wizard** directly on console: choose `create` (`all-in-one` or `master-only`), storage profile (`lite` `local-path` CSI or `ha` Longhorn), network (`dhcp` or `static`), target disk (`>= 20GB`), and Admin Password.
 3. **Open the HTTPS Web Console** at **`https://<NODE_IP>:30443`** and log in with your Admin Password. Clusters start completely blank (`--seed-demo=false`) with ECDSA P-256 TLS, HS256 JWT auth, and PBKDF2-SHA256 credentials.
 4. **Scale 1-by-1:** Click **`[+ Add Node]`** in Web Console (`Worker Only`, `Master Only`, or `All-in-One`) and boot additional servers with **`join`** + the SHA-256 CA-pinned join token.
